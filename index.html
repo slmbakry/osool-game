@@ -210,7 +210,7 @@ function start(l){const L=LV[l],all=[],again=best[l]!=null,old=last[l]||{f:[],g:
  g('met').forEach(i=>{const b=mb.includes(i);if(i.d=='net')i.k=b?0:1;else i.amt=b?80+R(15)*50:1050+R(10)*50});
  if(l||again)shuf(g('must').filter(i=>/soap|paper|tray|tis|wat/.test(i.d))).slice(0,R(3)).forEach(i=>i.k=1); // حاجات موجودة أصلًا
  if(again)['bed','kit','bath'].forEach(q=>{if(R(2))all.filter(i=>i.r==q&&POS[q][i.d]).forEach(i=>i.p=POS[q][i.d][1])});
- const keep=new Set([...dr,...fx,...g('test'),...pd,...g('must'),...g('met')]),it=all.filter(i=>keep.has(i)),ord=again?shuf(rooms.slice()):rooms;
+ const keep=new Set([...dr,...fx,...g('test'),...pd,...g('must'),...g('met')]),it=all.filter(i=>keep.has(i)),ord=rooms;
  last[l]={f:[...dr,...fx,...tp.slice(0,L[5]),...mb].map(id),g:G};try{localStorage.osoolLast=JSON.stringify(last)}catch{}
  const steps=it.reduce((a,i)=>a+(done(i)?0:def(i).g=='test'?1+i.f:def(i).s.length),0),tot=Math.round((steps*(l||again?L[7]:8)+10)*(G=='fast'?.9:1)*(again||!l?1:1.25));
  S={l,it,ord,g:G,room:ord[0],tot,left:tot,bad:0,tips:0,ev:0,over:0};sel=null;cur=null;go();if(!l&&!again)say(GO[0],9000);else say('العميل: '+GUEST[G][0]+'.');brief()}
