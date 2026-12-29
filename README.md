@@ -1,2 +1,5 @@
-# osool-game
-Osool Residence staff training game
+# أصول ريزيدنس
+
+لعبة تدريب الموظفين على تجهيز الشقة قبل التسكين.
+
+https://slmbakry.github.io/osool-game/
